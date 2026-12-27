@@ -600,7 +600,7 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 }
 
 .build{background:var(--ink);color:#fff;position:relative}
-.build.live{height:520vh}
+.build.live{height:600vh}
 .build-pin{position:relative;height:calc(100vh - 74px);min-height:520px;overflow:hidden}
 .build.live .build-pin{position:sticky;top:74px}
 .build-stage,.build-stage img,.build-stage canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -620,7 +620,7 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
 .build-steps strong{display:block;font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.3}
 .build-steps span{display:block;font-size:.88rem;line-height:1.45;color:var(--on-ink-2)}
 @media(max-width:860px){
-  .build.live{height:450vh;height:450svh}
+  .build.live{height:520vh;height:520svh}
   .build-pin{height:calc(100vh - 74px);height:calc(100svh - 74px);min-height:0;display:flex;flex-direction:column;justify-content:center;gap:20px}
   .build:not(.live) .build-pin{height:auto;padding:44px 0}
   .build-head,.build-steps{position:static;max-width:none;padding:0 20px}
@@ -1718,27 +1718,29 @@ h2{text-wrap:balance}
   if (!sec || !("IntersectionObserver" in window)) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var cv = sec.querySelector("canvas"), cx = cv.getContext("2d"), pin = sec.querySelector(".build-pin");
-  var steps = sec.querySelectorAll(".build-steps li"), marks = [0, .491, .647, .776, .925];
+  var steps = sec.querySelectorAll(".build-steps li"), marks = [0, .535, .679, .794, .927];
   var mq = matchMedia("(max-width:860px)"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var set, pos = 0, raf = 0, near = false, last = "";
+  var FOOT = {e: [[946,0,6],[712,0,6],[948,0,6],[948,0,6],[926,0,6],[922,0,6],[0,0,6],[946,0,6],[946,0,6],[696,0,6],[654,0,6],[658,0,6],[412,0,18],[412,0,18],[414,38,18],[412,62,18],[412,112,18],[452,144,18],[0,62,18],[400,148,18],[386,148,18],[386,148,18],[386,148,18],[386,148,18],[802,212,30],[802,212,30],[802,212,30],[802,212,30],[802,212,30],[802,212,30],[0,62,30],[768,212,30],[704,194,30],[698,160,30],[632,180,30],[630,212,30],[0,214,42],[0,214,42],[0,214,42],[0,214,42],[0,214,42],[0,166,42],[0,62,42],[424,268,42],[422,188,42],[416,176,42],[416,200,42],[0,270,42],[0,212,54],[0,218,54],[0,218,54],[0,218,54],[0,218,54],[0,218,54],[0,62,54],[0,218,54],[0,218,54],[0,218,54],[0,216,54],[0,216,54],[0,212,66],[0,206,66],[0,204,66],[0,204,66],[0,204,66],[0,206,66],[0,62,66],[136,216,66],[0,216,66],[0,216,66],[0,216,66],[0,216,66],[0,168,78],[0,168,78],[0,168,78],[0,168,78],[0,168,78],[0,170,78],[0,62,78],[0,168,78],[0,168,78],[0,162,78],[0,168,78],[0,168,78],[0,120,90],[0,120,90],[0,120,90],[0,120,90],[0,120,90],[0,116,90],[0,62,90],[0,120,90],[0,120,90],[0,120,90],[0,120,90],[0,120,90],[794,148,102],[794,148,102],[794,148,102],[794,148,102],[798,148,102],[798,148,102],[0,62,102],[794,118,102],[794,76,102],[794,64,102],[794,66,102],[794,68,102],[770,0,114],[772,0,114],[774,0,114],[776,0,114],[778,0,114],[778,0,114],[0,0,114],[832,0,114],[818,0,114],[816,0,114],[812,0,114],[810,0,114],[970,0,126],[970,0,126],[970,64,126],[970,184,126],[984,260,126],[1214,260,126],[0,62,126],[1170,246,126],[994,260,126],[992,260,126],[990,260,126],[950,260,126]], r: [[204,70,6],[204,0,6],[204,0,6],[204,0,6],[204,0,6],[204,40,6],[0,68,6],[202,70,6],[122,70,6],[2,54,6],[0,70,6],[0,70,6],[210,160,18],[308,190,18],[344,192,18],[344,192,18],[344,192,18],[344,192,18],[0,98,18],[294,188,18],[244,144,18],[184,192,18],[180,192,18],[192,192,18],[0,206,30],[0,212,30],[0,212,30],[0,156,30],[0,194,30],[0,212,30],[0,98,30],[0,206,30],[0,196,30],[0,196,30],[0,194,30],[0,194,30],[0,190,42],[0,182,42],[0,184,42],[0,184,42],[0,196,42],[0,212,42],[0,98,42],[38,248,42],[36,218,42],[32,178,42],[0,160,42],[0,150,42],[0,104,54],[0,104,54],[0,104,54],[0,104,54],[0,104,54],[30,104,54],[0,98,54],[326,104,54],[324,104,54],[326,104,54],[326,104,54],[326,104,54],[330,2,66],[330,2,66],[330,2,66],[330,2,66],[318,2,66],[330,2,66],[0,2,66],[344,0,66],[340,0,66],[312,0,66],[308,0,66],[302,2,66],[476,126,76],[488,234,76],[488,234,76],[510,234,76],[0,98,76],[510,234,76],[508,234,76],[470,234,76]]};
   function make(){
-    var phone = mq.matches, n = phone ? 39 : 52;
-    set = {pre: phone ? "p" : "d", n: n, w: phone ? 1080 : 1920, h: phone ? 974 : 1080, im: [], ok: [], started: false, k: phone ? 1080 / 1680 : 1920 / 2695, x0: phone ? 600 : 0, dig: new Image(), crew: new Image()};
+    var phone = mq.matches, fp = FOOT[phone ? "r" : "e"], cut = phone ? 13 : 17, all = phone ? 38 : 51;
+    set = {pre: phone ? "p" : "d", foot: fp, m: fp.length, cut: cut, all: all, n: fp.length + all - cut + 1, w: phone ? 1080 : 1920, h: phone ? 974 : 1080, im: [], ok: [], started: false, k: phone ? 1080 / 1680 : 1920 / 2695, x0: phone ? 600 : 0, crew: new Image()};
     cv.width = set.w; cv.height = set.h; last = "";
   }
   function load(){
     if (set.started) return;
     set.started = true;
-    (function(s){ s.dig.onload = function(){ s.digOk = 1; last = ""; kick(); }; s.dig.src = "media/build/digger.webp"; s.crew.onload = function(){ s.crewOk = 1; last = ""; kick(); }; s.crew.src = "media/build/crew.webp"; })(set);
+    (function(s){ s.crew.onload = function(){ s.crewOk = 1; last = ""; kick(); }; s.crew.src = "media/build/crew.webp"; })(set);
     var s = set, order = [s.n - 1], seen = {}, live = 0;
     seen[s.n - 1] = 1;
+    s.foot.forEach(function(p){ if (!seen[p[2]]){ seen[p[2]] = 1; order.push(p[2]); } });
     [8, 4, 2, 1].forEach(function(g){ for (var i = 0; i < s.n; i += g) if (!seen[i]){ seen[i] = 1; order.push(i); } });
     function next(){
       while (live < 6 && order.length) (function(i){
         var im = new Image(); live++;
         im.onload = function(){ (im.decode ? im.decode() : Promise.resolve()).catch(function(){}).then(function(){ s.im[i] = im; s.ok[i] = 1; live--; next(); if (s === set){ last = ""; kick(); } }); };
         im.onerror = function(){ live--; next(); };
-        im.src = "media/build/" + s.pre + (i < 10 ? "0" : "") + i + ".webp";
+        var j = i < s.m ? i : i - s.m + s.cut; im.src = "media/build/" + (i < s.m ? (s.pre === "p" ? "r" : "e") : s.pre) + (j < 10 ? "0" : "") + j + ".webp";
       })(order.shift());
     }
     next();
@@ -1746,90 +1748,6 @@ h2{text-wrap:balance}
   function goal(){
     var r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0;
     return Math.max(0, Math.min(1, (top - r.top) / Math.max(1, r.height - pin.offsetHeight)));
-  }
-
-  var RIG = {"dump": [0, 0, 345, 255, 2045, 743, 431, 319], "body": [349, 0, 447, 412, 1518, 548, 559, 515], "boom": [800, 0, 354, 293, 1869, 476, 443, 366], "bb": [0, 416, 57, 128, 1930, 717, 71, 160], "br": [61, 416, 35, 86, 1981, 622, 44, 108], "sb": [100, 416, 138, 59, 2029, 456, 172, 74], "sr": [242, 416, 97, 39, 2190, 426, 121, 49], "stick": [343, 416, 93, 375, 2275, 410, 116, 469], "kb": [440, 416, 42, 125, 2369, 590, 52, 156], "kr": [486, 416, 23, 56, 2400, 735, 29, 70], "la": [513, 416, 82, 32, 2345, 796, 102, 40], "lb": [599, 416, 31, 52, 2398, 814, 39, 65], "buck": [634, 416, 151, 170, 2314, 852, 189, 213], "load": [789, 416, 87, 101, 2301, 940, 109, 126]}, KEYS = [
-
-    [.03, 2330, 690, 45, 0], [.082, 2570, 700, -30, 0], [.106, 2550, 852, -18, 0], [.134, 2330, 872, 28, .6], [.149, 2290, 830, 72, 1],
-    [.172, 2255, 600, 78, 1], [.188, 2290, 575, 60, 1], [.206, 2300, 590, -34, 0], [.222, 2400, 640, -34, 0], [.243, 2545, 850, -18, 0],
-    [.272, 2330, 872, 28, .6], [.288, 2290, 820, 74, 1], [.315, 2330, 610, 80, 1], [.36, 2350, 590, 80, 1]];
-  var P0 = [1903, 820], P1 = [2296, 497], B0 = [2362, 864], R1 = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]), R2 = Math.hypot(B0[0] - P1[0], B0[1] - P1[1]);
-  function pose(q){
-    var i = 1; while (i < KEYS.length - 1 && KEYS[i][0] < q) i++;
-    var a = KEYS[i - 1], b = KEYS[i], t = Math.max(0, Math.min(1, (q - a[0]) / (b[0] - a[0]))), e = t * t * (3 - 2 * t);
-    return a.map(function(v, j){ return v + (b[j] - v) * e; });
-  }
-  function turn(p, c, d, r){ var s = Math.sin(r), k = Math.cos(r), x = p[0] - c[0], y = p[1] - c[1]; return [d[0] + x * k - y * s, d[1] + x * s + y * k]; }
-  function ang(a, b){ return Math.atan2(b[1] - a[1], b[0] - a[0]); }
-  function digger(q){
-    if (!set.digOk || q <= .03 || q >= .36) return;
-    var u = Math.min(1, (q - .03) / .17), dx = 1300 - 1880 * u * u * (3 - 2 * u), K = set.k;
-    if (q > .215) dx = -580 + 2000 * Math.pow((q - .215) / .135, 1.5);
-    function part(n, from, to, r, sx){
-      var g = RIG[n], c = Math.cos(r), s = Math.sin(r);
-      cx.setTransform(K * c, K * s, -K * s, K * c, (to[0] + dx - set.x0) * K, to[1] * K);
-      if (sx){ var h = sx[0]; cx.rotate(h); cx.scale(sx[1], 1); cx.rotate(-h); }
-      cx.drawImage(set.dig, g[0], g[1], g[2], g[3], g[4] - from[0], g[5] - from[1], g[6], g[7]);
-    }
-    function ram(rod, barrel, A0, E0, A, E, L){
-      var h = ang(A0, E0), r = ang(A, E) - h, d0 = Math.hypot(E0[0] - A0[0], E0[1] - A0[1]) - L, d = Math.max(4, Math.hypot(E[0] - A[0], E[1] - A[1]) - L);
-      part(rod, E0, E, r, [h, d / d0]); part(barrel, A0, A, r);
-    }
-    cx.globalAlpha = 1; cx.imageSmoothingQuality = "high";
-    var p = pose(q), B = [p[1], p[2]], D = Math.min(R1 + R2 - 2, Math.hypot(B[0] - P0[0], B[1] - P0[1]));
-    var th = ang(P0, B) - Math.acos((R1 * R1 + D * D - R2 * R2) / (2 * R1 * D)), J = [P0[0] + R1 * Math.cos(th), P0[1] + R1 * Math.sin(th)];
-    var rb = th - ang(P0, P1), rs = ang(J, B) - ang(P1, B0), rk = p[3] * Math.PI / 180;
-    var onBoom = function(v){ return turn(v, P0, P0, rb); }, onStick = function(v){ return turn(v, P1, J, rs); };
-    B = onStick(B0);
-    part("dump", [0, 0], [0, 0], 0);
-    var tip = turn([2357, 1050], B0, B, rk), deep = Math.max(0, Math.min(1, (tip[1] - 985) / 60));
-    ram("br", "bb", [1942, 875], [2025, 615], [1942, 875], onBoom([2025, 615]), 158);
-    ram("sr", "sb", [2024, 520], [2320, 422], onBoom([2024, 520]), onStick([2320, 422]), 180);
-    part("boom", P0, P0, rb); part("body", [0, 0], [0, 0], 0);
-
-    var S = onStick([2358, 819]), C = turn([2414, 875], B0, B, rk), a1 = Math.hypot(2430 - 2358, 812 - 819), a2 = Math.hypot(2430 - 2414, 812 - 875);
-    var d = Math.max(Math.abs(a1 - a2) + .5, Math.min(a1 + a2 - .5, Math.hypot(C[0] - S[0], C[1] - S[1]))), w = ang(S, C) - Math.acos((a1 * a1 + d * d - a2 * a2) / (2 * a1 * d));
-    var M = [S[0] + a1 * Math.cos(w), S[1] + a1 * Math.sin(w)];
-    part("lb", [2430, 812], M, ang(M, C) - ang([2430, 812], [2414, 875]));
-    part("buck", B0, B, rk);
-    if (p[4] > .02){ cx.globalAlpha = Math.min(1, p[4] * 1.6); part("load", B0, B, rk); cx.globalAlpha = 1; }
-    ram("kr", "kb", [2377, 588], [2430, 812], onStick([2377, 588]), M, 155);
-    part("stick", P1, J, rs); part("la", [2358, 819], S, w - ang([2358, 819], [2430, 812]));
-    clods(q, dx, K, tip, deep, B);
-    cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1;
-  }
-  function clods(q, dx, K, tip, deep, B){
-    var g = RIG.load, i, n, t, x, y, z, h = function(i, k){ var v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
-    function clod(x, y, z, a, i){
-      cx.globalAlpha = a; cx.save(); cx.beginPath();
-      for (var j = 0; j < 7; j++){ var r = z * (.7 + .5 * h(i, j + 9)), o = j / 7 * 6.283; cx.lineTo(x + r * Math.cos(o), y + r * .8 * Math.sin(o)); }
-      cx.closePath(); cx.clip(); cx.drawImage(set.dig, g[0] + g[2] * (.25 + .3 * h(i, 3)), g[1] + g[3] * (.25 + .3 * h(i, 4)), g[2] * .22, g[3] * .22, x - z * 1.3, y - z * 1.3, z * 2.6, z * 2.6); cx.restore();
-    }
-    cx.setTransform(K, 0, 0, K, (dx - set.x0) * K, 0);
-    if (deep > 0) for (i = 0; i < 46; i++){
-      n = h(i, 1) - .5; z = (7 + 12 * h(i, 2)) * (.4 + .6 * deep);
-      clod(tip[0] + 10 + n * 170, tip[1] + 14 - (1 - 4 * n * n) * 38 * deep * h(i, 5), z, deep, i);
-    }
-    [[.189, .222]].forEach(function(w){ if (q > w[0] && q < w[1]) for (i = 0; i < 90; i++){
-      t = (q - w[0]) / (w[1] - w[0]) * 1.7 - h(i, 1) * .75; if (t <= 0 || t >= 1) continue;
-      y = 760 + 40 * h(i, 5) + t * t * 330; if (y > 838 + 14 * h(i, 6)) continue;
-      clod(2235 + 110 * h(i, 2) + (h(i, 7) - .5) * 60 * t, y, 5 + 13 * h(i, 3) * h(i, 3) + 3, 1, i);
-    } });
-    [[.149, .18], [.288, .345]].forEach(function(w, k){ if (q > w[0] && q < w[1]) for (i = 0; i < 16; i++){
-      t = (q - w[0]) / (w[1] - w[0]) * 1.8 - h(i, 1 + k); if (t <= 0 || t >= 1) continue;
-      y = B[1] + 90 + t * t * 420; if (y > 1040) continue;
-      clod(B[0] - 90 + 120 * h(i, 2), y, 3 + 5 * h(i, 3), .9, i);
-    } });
-  }
-  function edge(qa, qb, t){
-    function at(q){
-      var u = Math.max(0, Math.min(1, (q - .03) / .17)), v = Math.max(0, Math.min(1, (q - .185) / .075));
-      return 2900 - 1880 * u * u * (3 - 2 * u) - 1900 * v * v * (3 - 2 * v);
-    }
-    var x = (at(qa) + 130) * (1 - t) + (at(qb) - 130) * t, K = set.k;
-    cx.beginPath(); cx.moveTo(set.w + 9, -9);
-    for (var y = -20; y <= 1560; y += 9) cx.lineTo((x + .22 * (y - 1000) + 34 * Math.sin(y / 61) + 17 * Math.sin(y / 23 + 1) + 9 * Math.sin(y * 1.7) - set.x0) * K, y * K);
-    cx.lineTo(set.w + 9, set.h + 9); cx.closePath(); cx.clip();
   }
 
   var CREW = {"m1":[[1341,1269,174,296,738,339,295,500],[1517,1269,173,294,740,340,293,498],[1169,1269,170,299,741,331,288,505],[381,1269,160,307,748,316,270,519],[888,941,154,321,741,294,261,543],[1313,496,158,329,727,280,268,557],[1917,496,176,326,691,287,298,551],[0,1269,188,316,654,303,318,535],[190,1269,189,310,605,309,319,525],[543,1269,179,302,547,333,303,510],[1335,1587,208,279,477,371,352,472],[1656,2150,206,252,471,416,349,427],[1513,2409,245,238,396,440,414,403],[398,2663,239,227,396,460,405,384],[414,2894,235,222,396,467,398,376],[1481,2894,231,219,396,472,391,371],[830,3120,229,218,396,475,387,368],[1714,2894,227,219,396,473,384,370],[639,2663,228,227,396,459,385,384],[1760,2409,226,234,396,448,383,395],[869,2663,227,227,396,459,384,384],[1098,2663,227,227,396,459,384,384],[1327,2663,227,226,396,459,384,383],[1556,2663,228,226,396,459,385,383],[1786,2663,227,226,396,460,384,382],[2015,2663,227,226,396,459,384,383]],"m2":[[508,496,143,442,1158,207,242,747],[2003,0,131,445,1138,201,221,753],[1742,0,119,446,1127,200,201,754],[2136,0,143,443,1069,204,242,750],[653,496,151,441,1045,208,255,746],[1151,496,160,439,1027,211,270,743],[806,496,170,441,1009,208,287,746],[0,496,163,443,1002,204,276,750],[165,496,168,443,980,206,284,749],[1863,0,138,446,963,206,233,755],[1176,0,124,448,961,208,209,758],[1036,0,138,449,920,208,234,760],[1302,0,138,448,903,209,233,757],[1442,0,145,448,885,208,246,758],[1589,0,151,448,874,208,256,757]],"kn":[[1473,496,442,329,406,520,650,484],[0,941,442,326,406,526,650,479],[444,941,442,324,406,534,650,476],[1044,941,442,321,406,533,650,472],[1488,941,443,319,405,533,651,469],[1933,941,443,318,404,535,652,467],[724,1269,443,301,404,533,652,443],[1692,1269,443,292,404,547,652,429],[0,1587,443,290,405,551,651,426],[445,1587,443,290,405,551,651,427],[890,1587,443,286,405,557,651,421],[1545,1587,443,278,405,568,651,409],[299,1879,442,268,406,584,650,394],[769,2150,442,254,406,604,650,374],[0,2150,441,257,407,600,649,378],[1213,2150,441,254,408,604,648,374],[1864,2150,442,252,406,608,650,370],[338,2409,450,251,394,610,662,369]],"wk":[[978,496,171,441,1150,209,290,746],[335,496,171,443,1145,206,290,749],[861,0,173,462,1133,202,293,781],[685,0,174,481,1124,204,294,814],[509,0,174,485,1118,210,294,820],[334,0,173,487,1119,214,292,823],[163,0,169,490,1126,210,285,828],[0,0,161,494,1138,203,273,836]],"tf":[[1990,1587,297,269,1172,419,558,506],[0,1879,297,269,1171,419,559,506],[743,1879,297,265,1171,427,559,498],[1378,1879,308,264,1150,429,580,496],[1688,1879,322,264,1124,428,606,497],[1042,1879,334,265,1102,427,628,498],[443,2150,324,257,1120,441,610,484],[0,2409,336,252,1099,452,631,473],[790,2409,353,248,1067,459,663,466],[1145,2409,366,239,1041,475,689,450],[1988,2409,380,233,1015,486,715,439],[0,2663,396,229,985,495,745,430],[0,2894,412,224,955,503,775,422],[651,2894,416,220,948,512,782,413],[1943,2894,412,219,955,513,775,412],[1069,2894,410,220,959,511,771,414],[0,3120,413,219,953,513,777,412],[415,3341,413,215,953,520,777,405],[1245,3341,413,213,954,525,776,400],[1061,3120,413,216,954,519,776,406],[830,3341,413,215,953,520,777,405],[1476,3120,413,216,953,519,777,406],[1891,3120,413,216,953,519,777,406],[415,3120,413,219,953,514,777,411],[0,3341,413,216,953,519,777,406]],"pl":[[1660,3341,191,200,219,336,360,376],[1853,3341,195,197,213,342,366,370],[2050,3341,199,195,205,346,374,366],[0,3559,200,194,201,348,377,364],[202,3559,202,191,198,353,380,359],[406,3559,202,190,198,355,380,357],[610,3559,202,189,198,356,380,356],[814,3559,202,189,198,357,380,355],[1018,3559,206,188,191,358,387,354],[1226,3559,206,188,190,358,388,354],[1434,3559,206,188,191,358,387,354],[1642,3559,206,188,190,358,388,354],[1850,3559,206,188,190,358,388,354],[2058,3559,206,187,191,360,387,352],[0,3755,205,186,193,362,386,350],[207,3755,205,186,194,362,385,350],[414,3755,205,186,193,362,386,350]]}, MAP = {w: [350, 420, .8299, .8396], p: [900, 420, .8299, .8396], l: [699.7, 410.8, .7464, .7464]};
@@ -1848,20 +1766,23 @@ h2{text-wrap:balance}
     cx.globalAlpha = 1;
   }
   function draw(){
-    var f = Math.max(0, Math.min(1, pos < .514 ? (pos - .03) / .484 * .36 : .36 + (pos - .514) / .434 * .64)) * (set.n - 1), a = Math.floor(f), b = a + 1, t = f - a;
-    while (a > 0 && !set.ok[a]) a--;
-    if (!set.ok[a] || !set.ok[set.n - 1]) return;
+    var q = Math.max(0, Math.min(1, pos < .56 ? (pos - .03) / .53 * .36 : .36 + (pos - .56) / .388 * .64)), h = set.cut / set.all, m = set.m;
+    var f = q < h ? q / h * m : m + q * set.all - set.cut, a = Math.floor(f), b = a + 1, t = a < m - 1 ? 0 : f - a;
+    f = a < m - 1 ? a : f;
+    while (a > 0 && !(set.ok[a] && (a >= m || set.ok[set.foot[a][2]]))) a--;
+    if (!set.ok[a] || !set.ok[set.n - 1] || (a < m && !set.ok[set.foot[a][2]])) return;
     if (a !== Math.floor(f) || !set.ok[b]) t = 0;
     var key = f.toFixed(3);
     if (key !== last){
       last = key;
       cx.globalAlpha = 1; cx.drawImage(set.im[set.n - 1], 0, 0, set.w, set.h);
-      if (a < set.n - 1) cx.drawImage(set.im[a], 0, 0, set.w, set.h);
-      if (t > .01){ cx.save(); if (b / (set.n - 1) < .29) edge(a / (set.n - 1), b / (set.n - 1), t); else cx.globalAlpha = t; cx.drawImage(set.im[b], 0, 0, set.w, set.h); cx.restore(); }
-      digger(f / (set.n - 1)); crew(f / (set.n - 1));
+      if (a < m){ var p = set.foot[a], w = set.foot[p[2]]; cx.drawImage(set.im[p[2]], w[0], w[1]); if (p[2] !== a) cx.drawImage(set.im[a], p[0], p[1]); }
+      else if (a < set.n - 1) cx.drawImage(set.im[a], 0, 0, set.w, set.h);
+      if (t > .01){ cx.globalAlpha = t; cx.drawImage(set.im[b], 0, 0, set.w, set.h); }
+      crew(q);
       sec.classList.add("drawn");
     }
-    sec.classList.toggle("done", pos > .925);
+    sec.classList.toggle("done", pos > .927);
     steps.forEach(function(li, i){
       li.classList.toggle("on", pos >= marks[i] && (i === 3 || pos < marks[i + 1]));
       li.style.setProperty("--p", Math.max(0, Math.min(1, (pos - marks[i]) / (marks[i + 1] - marks[i]))).toFixed(3));
