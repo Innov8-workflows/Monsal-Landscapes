@@ -665,6 +665,15 @@ footer h4{font-family:var(--display);font-weight:700;color:var(--brand-lt);font-
   .ty-say{min-height:4.4em}
   .types .btn{width:100%;justify-content:center}
 }
+.ty-p{display:inline-flex;gap:2px;font-family:var(--display);font-weight:700;line-height:1}
+.ty-p i{font-style:normal;color:rgba(255,255,255,.26);transition:color .25s ease}
+.ty-p i.lit{color:var(--brand-lt)}
+.ty-sw .ty-p{font-size:.86rem;margin-top:-4px}
+.ty-price{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px;margin-left:auto;padding:10px 18px;border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#fff}
+.ty-price .ty-p{font-size:1.5rem}
+.ty-price strong{font-family:var(--display);font-size:1.02rem;min-width:9.2em}
+.ty-price small{grid-column:1/-1;color:var(--on-ink-2);font-size:.8rem;margin-top:4px}
+@media(max-width:860px){.ty-price{margin:0 auto;justify-content:center;text-align:left}.ty-say{min-height:0}}
 
 @media(min-width:861px){.brand .logo-img{height:62px;width:90px}}
 @media(max-width:600px){.rev-score>.rev-sc:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}.ci-list a[href^="mailto"]{font-size:.86rem;letter-spacing:-.01em}}
@@ -868,21 +877,22 @@ h2{text-wrap:balance}
     <div class="ty-head">
       <span class="eyebrow on-dark">Now Choose Yours</span>
       <h2 class="h-sec">Same Garden, Six Patios</h2>
-      <p class="ty-lead">Tap a surface to see it laid.</p>
+      <p class="ty-lead">Tap a surface to see it laid, with a rough guide to how the prices compare.</p>
     </div>
     <div class="ty-stage" id="tyStage">
       <img class="on" src="media/types/porcelain.webp" width="1920" height="1072" alt="Stone house and terraced garden with a grey porcelain patio" loading="lazy">
     </div>
     <div class="ty-sws" role="group" aria-label="Patio surfaces">
-        <button type="button" class="ty-sw" data-ty="porcelain" data-name="Grey Porcelain" data-say="Crisp and modern. Shrugs off moss and barbecue spills." aria-pressed="true"><img src="media/types/sw-porcelain.webp" width="144" height="144" alt="" loading="lazy"><span>Grey Porcelain</span></button>
-        <button type="button" class="ty-sw" data-ty="sandstone" data-name="Buff Sandstone" data-say="Warm natural stone that suits an older house." aria-pressed="false"><img src="media/types/sw-sandstone.webp" width="144" height="144" alt="" loading="lazy"><span>Buff Sandstone</span></button>
-        <button type="button" class="ty-sw" data-ty="slate" data-name="Slate" data-say="Dark and dramatic, and even better in the rain." aria-pressed="false"><img src="media/types/sw-slate.webp" width="144" height="144" alt="" loading="lazy"><span>Slate</span></button>
-        <button type="button" class="ty-sw" data-ty="clay" data-name="Clay Pavers" data-say="Real brick in a herringbone. Gets better with age." aria-pressed="false"><img src="media/types/sw-clay.webp" width="144" height="144" alt="" loading="lazy"><span>Clay Pavers</span></button>
-        <button type="button" class="ty-sw" data-ty="decking" data-name="Composite Decking" data-say="The look of timber with no sanding or oiling." aria-pressed="false"><img src="media/types/sw-decking.webp" width="144" height="144" alt="" loading="lazy"><span>Composite Decking</span></button>
-        <button type="button" class="ty-sw" data-ty="resin" data-name="Resin Bound" data-say="Smooth, seamless and lets the rain straight through." aria-pressed="false"><img src="media/types/sw-resin.webp" width="144" height="144" alt="" loading="lazy"><span>Resin Bound</span></button>
+        <button type="button" class="ty-sw" data-ty="porcelain" data-name="Grey Porcelain" data-say="Crisp and modern. Shrugs off moss and barbecue spills." data-tier="3" data-guide="Premium" aria-pressed="true"><img src="media/types/sw-porcelain.webp" width="144" height="144" alt="" loading="lazy"><span>Grey Porcelain</span><span class="ty-p" aria-hidden="true"><i class="lit">£</i><i class="lit">£</i><i class="lit">£</i><i>£</i></span></button>
+        <button type="button" class="ty-sw" data-ty="sandstone" data-name="Buff Sandstone" data-say="Warm natural stone that suits an older house." data-tier="2" data-guide="Mid range" aria-pressed="false"><img src="media/types/sw-sandstone.webp" width="144" height="144" alt="" loading="lazy"><span>Buff Sandstone</span><span class="ty-p" aria-hidden="true"><i class="lit">£</i><i class="lit">£</i><i>£</i><i>£</i></span></button>
+        <button type="button" class="ty-sw" data-ty="slate" data-name="Slate" data-say="Dark and dramatic, and even better in the rain." data-tier="3" data-guide="Premium" aria-pressed="false"><img src="media/types/sw-slate.webp" width="144" height="144" alt="" loading="lazy"><span>Slate</span><span class="ty-p" aria-hidden="true"><i class="lit">£</i><i class="lit">£</i><i class="lit">£</i><i>£</i></span></button>
+        <button type="button" class="ty-sw" data-ty="clay" data-name="Clay Pavers" data-say="Real brick in a herringbone. Gets better with age." data-tier="2" data-guide="Mid range" aria-pressed="false"><img src="media/types/sw-clay.webp" width="144" height="144" alt="" loading="lazy"><span>Clay Pavers</span><span class="ty-p" aria-hidden="true"><i class="lit">£</i><i class="lit">£</i><i>£</i><i>£</i></span></button>
+        <button type="button" class="ty-sw" data-ty="decking" data-name="Composite Decking" data-say="The look of timber with no sanding or oiling." data-tier="4" data-guide="Top of the range" aria-pressed="false"><img src="media/types/sw-decking.webp" width="144" height="144" alt="" loading="lazy"><span>Composite Decking</span><span class="ty-p" aria-hidden="true"><i class="lit">£</i><i class="lit">£</i><i class="lit">£</i><i class="lit">£</i></span></button>
+        <button type="button" class="ty-sw" data-ty="resin" data-name="Resin Bound" data-say="Smooth, seamless and lets the rain straight through." data-tier="1" data-guide="Best value" aria-pressed="false"><img src="media/types/sw-resin.webp" width="144" height="144" alt="" loading="lazy"><span>Resin Bound</span><span class="ty-p" aria-hidden="true"><i class="lit">£</i><i>£</i><i>£</i><i>£</i></span></button>
     </div>
     <div class="ty-foot">
       <p class="ty-say" id="tySay" aria-live="polite"><strong>Grey Porcelain</strong> <span>Crisp and modern. Shrugs off moss and barbecue spills.</span></p>
+      <p class="ty-price" id="tyPrice" aria-live="polite"><span class="ty-p" aria-hidden="true"><i class="lit">£</i><i class="lit">£</i><i class="lit">£</i><i>£</i></span><strong>Premium</strong><small>Rough price guide</small></p>
       <a class="btn btn-brand" id="tyAsk" href="mailto:hello@monsallandscapes.co.uk?subject=New%20garden%20enquiry%20from%20your%20website" data-track="email">Ask About This Patio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
   </div>
@@ -1713,13 +1723,13 @@ h2{text-wrap:balance}
   var set, pos = 0, raf = 0, near = false, last = "";
   function make(){
     var phone = mq.matches, n = phone ? 39 : 52;
-    set = {pre: phone ? "p" : "d", n: n, w: phone ? 1080 : 1920, h: phone ? 974 : 1080, im: [], ok: [], started: false, k: phone ? 1080 / 1680 : 1920 / 2695, x0: phone ? 600 : 0, dig: new Image()};
+    set = {pre: phone ? "p" : "d", n: n, w: phone ? 1080 : 1920, h: phone ? 974 : 1080, im: [], ok: [], started: false, k: phone ? 1080 / 1680 : 1920 / 2695, x0: phone ? 600 : 0, dig: new Image(), crew: new Image()};
     cv.width = set.w; cv.height = set.h; last = "";
   }
   function load(){
     if (set.started) return;
     set.started = true;
-    (function(s){ s.dig.onload = function(){ s.digOk = 1; last = ""; kick(); }; s.dig.src = "media/build/digger.webp"; })(set);
+    (function(s){ s.dig.onload = function(){ s.digOk = 1; last = ""; kick(); }; s.dig.src = "media/build/digger.webp"; s.crew.onload = function(){ s.crewOk = 1; last = ""; kick(); }; s.crew.src = "media/build/crew.webp"; })(set);
     var s = set, order = [s.n - 1], seen = {}, live = 0;
     seen[s.n - 1] = 1;
     [8, 4, 2, 1].forEach(function(g){ for (var i = 0; i < s.n; i += g) if (!seen[i]){ seen[i] = 1; order.push(i); } });
@@ -1821,6 +1831,22 @@ h2{text-wrap:balance}
     for (var y = -20; y <= 1560; y += 9) cx.lineTo((x + .22 * (y - 1000) + 34 * Math.sin(y / 61) + 17 * Math.sin(y / 23 + 1) + 9 * Math.sin(y * 1.7) - set.x0) * K, y * K);
     cx.lineTo(set.w + 9, set.h + 9); cx.closePath(); cx.clip();
   }
+
+  var CREW = {"m1":[[1341,1269,174,296,738,339,295,500],[1517,1269,173,294,740,340,293,498],[1169,1269,170,299,741,331,288,505],[381,1269,160,307,748,316,270,519],[888,941,154,321,741,294,261,543],[1313,496,158,329,727,280,268,557],[1917,496,176,326,691,287,298,551],[0,1269,188,316,654,303,318,535],[190,1269,189,310,605,309,319,525],[543,1269,179,302,547,333,303,510],[1335,1587,208,279,477,371,352,472],[1656,2150,206,252,471,416,349,427],[1513,2409,245,238,396,440,414,403],[398,2663,239,227,396,460,405,384],[414,2894,235,222,396,467,398,376],[1481,2894,231,219,396,472,391,371],[830,3120,229,218,396,475,387,368],[1714,2894,227,219,396,473,384,370],[639,2663,228,227,396,459,385,384],[1760,2409,226,234,396,448,383,395],[869,2663,227,227,396,459,384,384],[1098,2663,227,227,396,459,384,384],[1327,2663,227,226,396,459,384,383],[1556,2663,228,226,396,459,385,383],[1786,2663,227,226,396,460,384,382],[2015,2663,227,226,396,459,384,383]],"m2":[[508,496,143,442,1158,207,242,747],[2003,0,131,445,1138,201,221,753],[1742,0,119,446,1127,200,201,754],[2136,0,143,443,1069,204,242,750],[653,496,151,441,1045,208,255,746],[1151,496,160,439,1027,211,270,743],[806,496,170,441,1009,208,287,746],[0,496,163,443,1002,204,276,750],[165,496,168,443,980,206,284,749],[1863,0,138,446,963,206,233,755],[1176,0,124,448,961,208,209,758],[1036,0,138,449,920,208,234,760],[1302,0,138,448,903,209,233,757],[1442,0,145,448,885,208,246,758],[1589,0,151,448,874,208,256,757]],"kn":[[1473,496,442,329,406,520,650,484],[0,941,442,326,406,526,650,479],[444,941,442,324,406,534,650,476],[1044,941,442,321,406,533,650,472],[1488,941,443,319,405,533,651,469],[1933,941,443,318,404,535,652,467],[724,1269,443,301,404,533,652,443],[1692,1269,443,292,404,547,652,429],[0,1587,443,290,405,551,651,426],[445,1587,443,290,405,551,651,427],[890,1587,443,286,405,557,651,421],[1545,1587,443,278,405,568,651,409],[299,1879,442,268,406,584,650,394],[769,2150,442,254,406,604,650,374],[0,2150,441,257,407,600,649,378],[1213,2150,441,254,408,604,648,374],[1864,2150,442,252,406,608,650,370],[338,2409,450,251,394,610,662,369]],"wk":[[978,496,171,441,1150,209,290,746],[335,496,171,443,1145,206,290,749],[861,0,173,462,1133,202,293,781],[685,0,174,481,1124,204,294,814],[509,0,174,485,1118,210,294,820],[334,0,173,487,1119,214,292,823],[163,0,169,490,1126,210,285,828],[0,0,161,494,1138,203,273,836]],"tf":[[1990,1587,297,269,1172,419,558,506],[0,1879,297,269,1171,419,559,506],[743,1879,297,265,1171,427,559,498],[1378,1879,308,264,1150,429,580,496],[1688,1879,322,264,1124,428,606,497],[1042,1879,334,265,1102,427,628,498],[443,2150,324,257,1120,441,610,484],[0,2409,336,252,1099,452,631,473],[790,2409,353,248,1067,459,663,466],[1145,2409,366,239,1041,475,689,450],[1988,2409,380,233,1015,486,715,439],[0,2663,396,229,985,495,745,430],[0,2894,412,224,955,503,775,422],[651,2894,416,220,948,512,782,413],[1943,2894,412,219,955,513,775,412],[1069,2894,410,220,959,511,771,414],[0,3120,413,219,953,513,777,412],[415,3341,413,215,953,520,777,405],[1245,3341,413,213,954,525,776,400],[1061,3120,413,216,954,519,776,406],[830,3341,413,215,953,520,777,405],[1476,3120,413,216,953,519,777,406],[1891,3120,413,216,953,519,777,406],[415,3120,413,219,953,514,777,411],[0,3341,413,216,953,519,777,406]],"pl":[[1660,3341,191,200,219,336,360,376],[1853,3341,195,197,213,342,366,370],[2050,3341,199,195,205,346,374,366],[0,3559,200,194,201,348,377,364],[202,3559,202,191,198,353,380,359],[406,3559,202,190,198,355,380,357],[610,3559,202,189,198,356,380,356],[814,3559,202,189,198,357,380,355],[1018,3559,206,188,191,358,387,354],[1226,3559,206,188,190,358,388,354],[1434,3559,206,188,191,358,387,354],[1642,3559,206,188,190,358,388,354],[1850,3559,206,188,190,358,388,354],[2058,3559,206,187,191,360,387,352],[0,3755,205,186,193,362,386,350],[207,3755,205,186,194,362,385,350],[414,3755,205,186,193,362,386,350]]}, MAP = {w: [350, 420, .8299, .8396], p: [900, 420, .8299, .8396], l: [699.7, 410.8, .7464, .7464]};
+  var ACT = [["m1", "w", .392, .552, 1, 0], ["m2", "w", .405, .552, 1, 0],
+    ["kn", "p", .572, .622, .62, 0], ["wk", "p", .6, .662, 1, 0], ["kn", "p", .628, .686, 1, -40], ["kn", "p", .692, .752, 1.06, -190],
+    ["tf", "l", .765, .862, .92, 742, "d"], ["tf", "l", .755, .85, .6, 470, "p"], ["pl", "l", .81, .935, 1, 56]];
+  function crew(q){
+    if (!set.crewOk) return;
+    ACT.forEach(function(p){
+      if (q <= p[2] || q >= p[3] || (p[6] && p[6] !== set.pre)) return;
+      var F = CREW[p[0]], u = (q - p[2]) / (p[3] - p[2]), g = F[Math.min(F.length - 1, Math.floor(u * 1.12 * F.length))], m = MAP[p[1]], s = p[4], K = set.k;
+      cx.globalAlpha = Math.max(0, Math.min(1, (q - p[2]) / .005, (p[3] - q) / .005));
+      cx.imageSmoothingQuality = "high";
+      cx.drawImage(set.crew, g[0], g[1], g[2], g[3], (1383 + (m[0] + g[4] * m[2] - 1383) * s + p[5] - set.x0) * K, (687 + (m[1] + g[5] * m[3] - 687) * s) * K, g[6] * m[2] * s * K, g[7] * m[3] * s * K);
+    });
+    cx.globalAlpha = 1;
+  }
   function draw(){
     var f = Math.max(0, Math.min(1, pos < .514 ? (pos - .03) / .484 * .36 : .36 + (pos - .514) / .434 * .64)) * (set.n - 1), a = Math.floor(f), b = a + 1, t = f - a;
     while (a > 0 && !set.ok[a]) a--;
@@ -1832,7 +1858,7 @@ h2{text-wrap:balance}
       cx.globalAlpha = 1; cx.drawImage(set.im[set.n - 1], 0, 0, set.w, set.h);
       if (a < set.n - 1) cx.drawImage(set.im[a], 0, 0, set.w, set.h);
       if (t > .01){ cx.save(); if (b / (set.n - 1) < .29) edge(a / (set.n - 1), b / (set.n - 1), t); else cx.globalAlpha = t; cx.drawImage(set.im[b], 0, 0, set.w, set.h); cx.restore(); }
-      digger(f / (set.n - 1));
+      digger(f / (set.n - 1)); crew(f / (set.n - 1));
       sec.classList.add("drawn");
     }
     sec.classList.toggle("done", pos > .925);
@@ -1872,6 +1898,9 @@ h2{text-wrap:balance}
     sws.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     say.innerHTML = "<strong>" + b.dataset.name + "</strong> <span>" + b.dataset.say + "</span>";
     like(b.dataset.name);
+    var pr = document.getElementById("tyPrice");
+    pr.querySelectorAll("i").forEach(function(x, i){ x.className = i < +b.dataset.tier ? "lit" : ""; });
+    pr.querySelector("strong").textContent = b.dataset.guide;
     im.alt = "Stone house and terraced garden with a " + b.dataset.name.toLowerCase() + " patio"; im.width = 1920; im.height = 1072;
     im.onload = function(){
       if (id !== want) return;
